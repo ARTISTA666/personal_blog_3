@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.parcel-cache/
+.eslintcache
+
+# Env & OS
+.env
+.DS_Store
+Thumbs.db
+
+# Vite
+frontend/.vite/
+
