@@ -1,8 +1,21 @@
 import { Link } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { fetchPost } from "../api/client";
 
 function PostCard({ post }) {
+  const queryClient = useQueryClient();
+
+  // 鼠标悬停时预取文章详情数据
+  const handleMouseEnter = () => {
+    queryClient.prefetchQuery({
+      queryKey: ["post", String(post.id)],
+      queryFn: () => fetchPost(post.id),
+      staleTime: 1000 * 60 * 5, // 5分钟内不重复预取
+    });
+  };
+
   return (
-    <article className="card">
+    <article className="card" onMouseEnter={handleMouseEnter}>
       <p className="meta">#{post.id}</p>
       <h2>
         <Link to={`/posts/${post.id}`}>{post.title}</Link>
